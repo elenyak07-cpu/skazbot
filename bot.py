@@ -118,13 +118,18 @@ def send_text(message):
             bot.send_message(chat_id, "Произошла ошибка при генерации. Попробуй еще раз.")
         
         user_data[chat_id] = {} # Сбрасываем данные
+print("Бот запущен...")
 
-print("Бот запущен... Пожалуйста, не закрывай это окно.")
-import time
+# --- ЗАГЛУШКА ДЛЯ RENDER ---
+import os
+from threading import Thread
 
-while True:
-    try:
-        bot.polling(non_stop=True, timeout=60)
-    except Exception as e:
-        print(f"Произошел сбой связи: {e}. Переподключаюсь через 5 секунд...")
-        time.sleep(5)
+def run_flask():
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+
+t = Thread(target=run_flask)
+t.start()
+
+# Запускаем бота в фоне
+bot.infinity_polling()
+
