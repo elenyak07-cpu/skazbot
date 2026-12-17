@@ -43,7 +43,7 @@ def send_text(message):
         return # Останавливаем дальнейшую проверку
     
     if message.text == "📞 Поддержка":
-        bot.send_message(chat_id, "Если что-то не работает, пишите сюда: @Ваш_Никнейм")
+        bot.send_message(chat_id, "Если что-то не работает, пишите сюда: @SkazElenbot")
         return
     
     # Если нажали кнопку "Начать сказку" или пользователь совсем новый
