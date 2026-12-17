@@ -5,7 +5,8 @@ import requests
 import json
 import uuid
 import urllib3
-
+from flask import Flask
+app = Flask(__name__)
 # Отключаем предупреждения о сертификатах (нужно для GigaChat)
 urllib3.disable_warnings()
 
