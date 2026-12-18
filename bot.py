@@ -14,7 +14,7 @@ urllib3.disable_warnings()
 telebot.apihelper.API_URL = "https://autumn-water-1579.elenyak07.workers.dev/bot{0}/{1}"
 
 # Твой токен от Telegram (обрати внимание на маленькую l перед 2)
-bot = telebot.TeleBot("9250684860:AAGgdVZUI2tosvcTcLc-upl0ySOsx-hzn08")
+bot = telebot.TeleBot("9250684860:AAEXd28-xVCKA3OllQO-bNnS9tQL8fu8qjs")
 
 # Твой ключ от GigaChat
 GIGACHAT_KEY = "MDFhMWZlYmEtZmFjNS03MDU3LWEyZjAtZTY0ZTZkNjkzYjMzOmIyYjY0MTFhLWQ5MzEtNGUxNy04OWJhLTkxNTk4ZjhkZDhiMQ=="
@@ -72,7 +72,7 @@ def send_text(message):
         bot.send_message(chat_id, "Отлично! Я уже пишу сказку, подожди минутку... ✨")
         
         # Формируем запрос для GigaChat
-        prompt = f"Напиши увлекательную добрую сказку для ребенка {user_data[chat_id]['age']} лет. Главного героя зовут {user_data[chat_id]['hero']}. Тема сказки: {user_data[chat_id]['theme']}. Сказка должна быть на русском языке, с хорошим концом, не длиннее 300 слов.ВАЖНО:Пиши обычным текстом,без использования символов разметки(без#,*,_,и т.д.)Раздели текст на абзацы для удобства чтения."  
+        prompt = f"Напиши увлекательную добрую сказку со сказочными персонажами для ребенка {user_data[chat_id]['age']} лет. Главного героя зовут {user_data[chat_id]['hero']}. Тема сказки: {user_data[chat_id]['theme']}. Сказка должна быть на русском языке, с хорошим концом, не длиннее 300 слов.ВАЖНО:Пиши обычным текстом,без использования символов разметки(без#,*,_,и т.д.)Раздели текст на абзацы для удобства чтения."  
 
         try:
             # Запрос к GigaChat
@@ -111,7 +111,7 @@ def send_text(message):
                 result = response.json()
                 tale = result['choices'][0]['message']['content']
                 bot.send_message(chat_id, tale)
-                bot.send_message(chat_id, "Сказка готова! Чтобы начать заново, напиши /start")
+                bot.send_message(chat_id, "Сказка готова! Если хочешь еще одну сказку, нажми /start")
             else:
                 bot.send_message(chat_id, f"Ошибка GigaChat. Код: {response.status_code}")
                 
